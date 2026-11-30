@@ -117,10 +117,14 @@ export const useTediBreakpoint = (): TediBreakpointComposable => {
   const appState = inject(TEDI_BREAKPOINT_KEY, null);
   const state = appState ?? createBreakpointState();
 
-  onMounted(state.start);
+  const mounted = shallowRef(false);
+  onMounted(() => {
+    state.start();
+    mounted.value = true;
+  });
   if (!appState) onBeforeUnmount(state.stop);
 
-  const { breakpoint } = state;
+  const breakpoint = computed(() => (mounted.value ? state.breakpoint.value : undefined));
   const compare = (bp: MaybeRefOrGetter<TediBreakpoint>, above: boolean) =>
     computed(() => {
       if (!breakpoint.value) return false;
@@ -128,7 +132,7 @@ export const useTediBreakpoint = (): TediBreakpointComposable => {
     });
 
   return {
-    breakpoint: computed(() => breakpoint.value),
+    breakpoint,
     isAbove: (bp) => compare(bp, true),
     isBelow: (bp) => compare(bp, false),
     resolve: (value) => computed(() => resolveBreakpointValue(toValue(value), breakpoint.value)),

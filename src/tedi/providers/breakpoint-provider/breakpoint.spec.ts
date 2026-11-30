@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, defineComponent, h, nextTick, type PropType, type Ref } from 'vue';
+import { createApp, defineComponent, h, nextTick, type PropType, type Ref, shallowRef } from 'vue';
 
 import { createTedi } from '../create-tedi';
 
@@ -148,6 +148,22 @@ describe('useTediBreakpoint', () => {
 
     app.unmount();
     expect(viewport.listenerCount()).toBe(0);
+  });
+
+  it('renders a component mounted after the listeners started with the server value first', async () => {
+    const show = shallowRef(false);
+    const app = createApp(() => [h(Probe), show.value ? h(Probe) : null]).use(createTedi({ persist: false }));
+    app.mount(document.createElement('div'));
+    await nextTick();
+
+    renders = [];
+    show.value = true;
+    await nextTick();
+    await nextTick();
+
+    expect(renders.filter((text) => text === 'none small')).toHaveLength(1);
+    expect(vm.breakpoint.value).toBe('md');
+    app.unmount();
   });
 
   it('keeps per-component listeners without createTedi and removes them on unmount', async () => {
