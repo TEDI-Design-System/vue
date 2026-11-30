@@ -1,9 +1,10 @@
 import type { App } from 'vue';
 
+import { createBreakpoints } from '../breakpoint-provider/breakpoint';
 import { createLabels, type TediLabelsOptions, type TediLabelsState } from '../label-provider/labels';
 
 /**
- * App-level settings. Each feature (labels; theme and breakpoints later) defines its own options and the plugin
+ * App-level settings. Each feature (labels; theme later) defines its own options and the plugin
  * combines them: `extends TediLabelsOptions, TediThemeOptions`.
  */
 export interface TediOptions extends TediLabelsOptions {
@@ -24,7 +25,7 @@ export interface TediPlugin extends TediLabelsState {
  * Installs TEDI's app-level settings: `app.use(createTedi({ locale: 'en' }))`. Every feature provides its state
  * to the app with its own `InjectionKey`. The state lives in the returned plugin, so in SSR call `createTedi()` once
  * per request (e.g. in a Nuxt plugin): a plugin instance reused across requests shares its state between them.
- * Without the plugin, components use the defaults (Estonian texts).
+ * Without the plugin, components use the defaults (Estonian texts) and keep their own breakpoint listeners.
  *
  * A feature plugs in with a `create<Feature>(options)` that returns `{ state, install }`: spread its `state`
  * into the plugin and call its `install` below.
@@ -32,10 +33,12 @@ export interface TediPlugin extends TediLabelsState {
 export const createTedi = (options: TediOptions = {}): TediPlugin => {
   const { persist = true } = options;
   const labels = createLabels(options);
+  const breakpoints = createBreakpoints();
   return {
     ...labels.state,
     install(app) {
       labels.install(app, persist);
+      breakpoints.install(app);
     },
   };
 };
