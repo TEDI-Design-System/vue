@@ -30,7 +30,7 @@ const LabelsDemo = defineComponent({
   name: 'LabelsDemo',
   setup: () => ({ ...useTediLabels(), languages }),
   template: `
-    <div :lang="locale" class="flex flex-column gap-3">
+    <div class="flex flex-column gap-3">
       <div class="flex gap-2">
         <button
           v-for="language in languages"
@@ -44,13 +44,13 @@ const LabelsDemo = defineComponent({
       </div>
       <dl>
         <dt><code>close</code> (overridden in English)</dt>
-        <dd>{{ t('close') }}</dd>
+        <dd :lang="locale">{{ t('close') }}</dd>
         <dt><code>scroll-fade.label</code></dt>
-        <dd>{{ t('scroll-fade.label') }}</dd>
+        <dd :lang="locale">{{ t('scroll-fade.label') }}</dd>
         <dt><code>demo.results</code> (added by the app, a function)</dt>
-        <dd>{{ t('demo.results', 1) }}, {{ t('demo.results', 4) }}, {{ t('demo.results', 21) }}</dd>
+        <dd :lang="locale">{{ t('demo.results', 1) }}, {{ t('demo.results', 4) }}, {{ t('demo.results', 21) }}</dd>
         <dt><code>missing.key</code> (no text: returns the key)</dt>
-        <dd>{{ t('missing.key') }}</dd>
+        <dd :lang="locale">{{ t('missing.key') }}</dd>
       </dl>
     </div>
   `,
