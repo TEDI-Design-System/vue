@@ -51,6 +51,9 @@ jobs:
   # writes into dist/ and would end up in the published package.
   build-and-deploy:
     needs: [lint, test]
+    concurrency:
+      group: vue-release-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -67,10 +70,10 @@ jobs:
           cache: npm
       - name: Build and publish npm package
         run: |
+          git pull
           npm ci
           npm run build
           ls -la dist
-          git pull
           npm run release
         env:
           HUSKY: 0

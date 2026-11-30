@@ -12,9 +12,7 @@
 
 * **config:** add createTedi plugin for app-level settings [#117](https://github.com/TEDI-Design-System/vue/issues/117) ([a4be6c8](https://github.com/TEDI-Design-System/vue/commit/a4be6c8dd41d9b979590e8d1943f1bd94c282127))
 * **labels:** add label and locale mechanism for component texts [#116](https://github.com/TEDI-Design-System/vue/issues/116) ([800a3a2](https://github.com/TEDI-Design-System/vue/commit/800a3a2a21b4a390d8e4c0e307c1376045f85813))
-* **labels:** add label and locale mechanism for component texts [#116](https://github.com/TEDI-Design-System/vue/issues/116) ([#124](https://github.com/TEDI-Design-System/vue/issues/124)) ([b018fb7](https://github.com/TEDI-Design-System/vue/commit/b018fb77a935350fdcc01f0b5ac03be462dbd9ca))
 * **theme:** add theme switching with useTediTheme [#118](https://github.com/TEDI-Design-System/vue/issues/118) ([f51ee1d](https://github.com/TEDI-Design-System/vue/commit/f51ee1de685e5047abf71d0b7389dc92edf91eaf))
-* **theme:** add theme switching with useTediTheme [#118](https://github.com/TEDI-Design-System/vue/issues/118) ([#127](https://github.com/TEDI-Design-System/vue/issues/127)) ([c122905](https://github.com/TEDI-Design-System/vue/commit/c122905c96c7be6383a3af1a1283fd55dc27a7b3))
 
 # 1.0.0 (2026-11-26)
 
