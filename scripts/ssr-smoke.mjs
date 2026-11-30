@@ -80,6 +80,10 @@ try {
   if (!/<span lang="en" data-ssr-smoke="label">Close<\/span>/.test(english)) {
     failures.push('missing: English label with tedi-lang=en');
   }
+  const unsupported = await (await fetchPage({ cookie: 'tedi-lang=fi' })).text();
+  if (!/<span lang="et" data-ssr-smoke="label">Sulge<\/span>/.test(unsupported)) {
+    failures.push('missing: Estonian fallback with tedi-lang=fi');
+  }
   // A request after the English one must not inherit its locale (no module-level state).
   const again = await (await fetchPage()).text();
   if (!/data-ssr-smoke="label">Sulge</.test(again)) {

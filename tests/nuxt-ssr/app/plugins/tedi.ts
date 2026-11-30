@@ -1,7 +1,10 @@
 import { createTedi, type TediLanguage } from '@tedi-design-system/vue/tedi';
 
+const languages: TediLanguage[] = ['et', 'en', 'ru'];
+
 // The setup documented in Get started: the server reads the tedi-lang cookie from the request.
 export default defineNuxtPlugin((nuxtApp) => {
-  const lang = useCookie<TediLanguage | undefined>('tedi-lang');
-  nuxtApp.vueApp.use(createTedi({ locale: lang.value ?? 'et' }));
+  const lang = useCookie<string | undefined>('tedi-lang');
+  const locale = languages.find((language) => language === lang.value) ?? 'et';
+  nuxtApp.vueApp.use(createTedi({ locale }));
 });

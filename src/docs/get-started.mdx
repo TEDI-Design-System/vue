@@ -111,9 +111,13 @@ Install `createTedi` from a plugin. `useCookie` reads the cookie from the reques
 // app/plugins/tedi.ts
 import { createTedi, type TediLanguage } from '@tedi-design-system/vue/tedi';
 
+const languages: TediLanguage[] = ['et', 'en', 'ru'];
+
 export default defineNuxtPlugin((nuxtApp) => {
-  const lang = useCookie<TediLanguage | undefined>('tedi-lang');
-  nuxtApp.vueApp.use(createTedi({ locale: lang.value ?? 'et' }));
+  // The cookie can hold any value: fall back to Estonian for a language TEDI has no texts for.
+  const lang = useCookie<string | undefined>('tedi-lang');
+  const locale = languages.find((language) => language === lang.value) ?? 'et';
+  nuxtApp.vueApp.use(createTedi({ locale }));
 });
 ```
 
