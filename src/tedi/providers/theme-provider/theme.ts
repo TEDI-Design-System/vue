@@ -53,17 +53,23 @@ const syncThemeClass = (app: App, source: Readonly<Ref<TediTheme>>) => {
   app.onUnmount(() => scope.stop());
 };
 
+/** A name that makes a valid class: letters, digits, `_` and `-`. */
+const isThemeName = (theme: string) => /^[\w-]+$/.test(theme);
+
 /** App-level theme state, installed by `createTedi`. */
 export const createTheme = ({ theme = 'default' }: TediThemeOptions = {}) => {
   const themeRef = isRef(theme) ? theme : ref(theme);
+  // The theme often comes from a cookie: a name that is not a valid class (e.g. `dark mode`) would make
+  // `classList.add` throw, so it falls back to `default` everywhere (class, cookie, SSR `useHead`).
+  const active = computed<TediTheme>(() => (isThemeName(themeRef.value) ? themeRef.value : 'default'));
   const setTheme = (value: TediTheme) => {
     themeRef.value = value;
   };
-  const state: TediThemeState = { theme: themeRef, setTheme };
+  const state: TediThemeState = { theme: active, setTheme };
   const install = (app: App, persist: boolean) => {
     app.provide(TEDI_THEME_KEY, state);
-    syncThemeClass(app, themeRef);
-    if (persist) persistInCookie(app, TEDI_THEME_COOKIE, themeRef);
+    syncThemeClass(app, active);
+    if (persist) persistInCookie(app, TEDI_THEME_COOKIE, active);
   };
   return { state, install };
 };

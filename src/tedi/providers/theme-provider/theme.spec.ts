@@ -92,6 +92,22 @@ describe('useTediTheme', () => {
     expect(document.cookie).toContain('tedi-theme=default');
   });
 
+  it('falls back to the default theme for a name that is not a valid class', async () => {
+    const tedi = createTedi({ theme: 'dark mode' });
+    const wrapper = mount(Probe, { global: { plugins: [tedi] } });
+    expect(wrapper.text()).toBe('default');
+    expect(themeClasses()).toEqual(['tedi-theme--default']);
+
+    tedi.setTheme('dark');
+    await nextTick();
+    tedi.setTheme('');
+    await nextTick();
+
+    expect(tedi.theme.value).toBe('default');
+    expect(themeClasses()).toEqual(['tedi-theme--default']);
+    expect(document.cookie).toContain('tedi-theme=default');
+  });
+
   it('applies the theme class with persist off', async () => {
     const tedi = createTedi({ theme: 'dark', persist: false });
     mount(Probe, { global: { plugins: [tedi] } });
