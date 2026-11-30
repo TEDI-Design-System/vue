@@ -22,9 +22,10 @@ export interface TediPlugin extends TediLabelsState, TediThemeState {
 }
 
 /**
- * Installs TEDI's app-level settings: `app.use(createTedi({ locale: 'en', theme: 'dark' }))`. Every feature keeps
- * its state in the app (`provide` with its own `InjectionKey`), so each server-rendered request gets its own.
- * Without the plugin, components use the defaults (Estonian texts, the `default` theme).
+ * Installs TEDI's app-level settings: `app.use(createTedi({ locale: 'en', theme: 'dark' }))`. Every feature
+ * provides its state to the app with its own `InjectionKey`. The state lives in the returned plugin, so in SSR call
+ * `createTedi()` once per request (e.g. in a Nuxt plugin): a plugin instance reused across requests shares its state
+ * between them. Without the plugin, components use the defaults (Estonian texts, the `default` theme).
  *
  * A feature plugs in with a `create<Feature>(options)` that returns `{ state, install }`: spread its `state`
  * into the plugin and call its `install` below.

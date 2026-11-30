@@ -85,6 +85,10 @@ try {
   if (htmlClass(english) !== 'tedi-theme--dark') {
     failures.push(`expected <html class="tedi-theme--dark"> with tedi-theme=dark, got "${htmlClass(english)}"`);
   }
+  const unsupported = await (await fetchPage({ cookie: 'tedi-lang=fi' })).text();
+  if (!/<span lang="et" data-ssr-smoke="label">Sulge<\/span>/.test(unsupported)) {
+    failures.push('missing: Estonian fallback with tedi-lang=fi');
+  }
   // A request after the English, dark one must not inherit its state (no module-level state).
   const again = await (await fetchPage()).text();
   if (!/data-ssr-smoke="label">Sulge</.test(again)) {
