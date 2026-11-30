@@ -52,8 +52,9 @@ export interface TediPlugin {
 }
 
 /**
- * Installs the TEDI component texts in an app: `app.use(createTedi({ locale: 'en' }))`. State lives in the app
- * (`provide`), so each server-rendered request gets its own.
+ * Installs the TEDI component texts in an app: `app.use(createTedi({ locale: 'en' }))`. The locale lives in the
+ * returned plugin, so in SSR call `createTedi()` once per request (e.g. in a Nuxt plugin): a plugin instance reused
+ * across requests shares its locale between them.
  */
 export const createTedi = ({ locale = 'et', labels }: TediOptions = {}): TediPlugin => {
   const localeRef = isRef(locale) ? locale : ref(locale);
