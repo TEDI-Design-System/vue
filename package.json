@@ -64,7 +64,7 @@
     "@semantic-release/git": "^11.0.1",
     "@semantic-release/npm": "^13.2.0",
     "@storybook/addon-a11y": "10.6.8",
-    "@storybook/addon-docs": "10.6.8",
+    "@storybook/addon-docs": "10.6.9",
     "@storybook/test-runner": "^0.26.0",
     "@storybook/vue3-vite": "10.6.8",
     "@testing-library/jest-dom": "^7.0.1",
