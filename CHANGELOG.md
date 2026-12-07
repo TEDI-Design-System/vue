@@ -1,3 +1,10 @@
+# [1.1.0-rc.3](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.2...vue-1.1.0-rc.3) (2026-12-07)
+
+
+### Features
+
+* **scroll-fade:** Add Community ScrollFade Component [#114](https://github.com/TEDI-Design-System/vue/issues/114) ([#115](https://github.com/TEDI-Design-System/vue/issues/115)) ([1cf10f4](https://github.com/TEDI-Design-System/vue/commit/1cf10f485f4b30b20f3d1bebd2febd2b71215bb7))
+
 # [1.1.0-rc.2](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.1...vue-1.1.0-rc.2) (2026-12-07)
 
 
