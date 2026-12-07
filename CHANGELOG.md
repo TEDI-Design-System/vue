@@ -1,3 +1,10 @@
+# [1.1.0-rc.2](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.1...vue-1.1.0-rc.2) (2026-12-07)
+
+
+### Features
+
+* **breakpoints:** add useTediBreakpoint composable [#119](https://github.com/TEDI-Design-System/vue/issues/119) ([#130](https://github.com/TEDI-Design-System/vue/issues/130)) ([c1561ee](https://github.com/TEDI-Design-System/vue/commit/c1561ee89a16e2624f421a035e461065c6051e34))
+
 # [1.1.0-rc.1](https://github.com/TEDI-Design-System/vue/compare/vue-1.0.0...vue-1.1.0-rc.1) (2026-11-30)
 
 
