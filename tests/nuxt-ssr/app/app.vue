@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { TediIcon, useTediBreakpoint, useTediLabels } from '@tedi-design-system/vue/tedi';
+import { TediIcon, useTediBreakpoint, useTediLabels, useTediTheme } from '@tedi-design-system/vue/tedi';
 
 const { t, locale } = useTediLabels();
+const { theme } = useTediTheme();
+useHead({ htmlAttrs: { class: computed(() => `tedi-theme--${theme.value}`) } });
 const { breakpoint, resolve } = useTediBreakpoint();
 const size = resolve({ xs: 'small', md: 'large' });
 </script>
