@@ -67,6 +67,11 @@ try {
     if (!pattern.test(html)) failures.push(`missing: ${name}`);
   }
 
+  // The server does not know the viewport: no breakpoint, values resolve to xs.
+  if (!/data-ssr-smoke="breakpoint">none small</.test(html)) {
+    failures.push('missing: breakpoint undefined and xs value on the server');
+  }
+
   // createTedi is installed per request from the tedi-lang and tedi-theme cookies
   // (tests/nuxt-ssr/app/plugins/tedi.ts); app.vue renders the theme class on <html> with useHead.
   const htmlClass = (page) => page.match(/<html[^>]*\sclass="([^"]*)"/)?.[1] ?? '';
