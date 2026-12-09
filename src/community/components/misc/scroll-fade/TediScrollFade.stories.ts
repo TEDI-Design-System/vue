@@ -12,7 +12,10 @@ const loremIpsum = `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
  * <a href="https://www.tedi.ee/1ee8444b7/p/32b155-scroll-fade" target="_BLANK">Zeroheight ↗</a>
  *
  * The scroll area takes keyboard focus, and attributes such as `aria-label`, `id` and listeners go to
- * it: give it an `aria-label` that names the content, or screen readers announce only "group".
+ * it. Name it after its content: `aria-labelledby` pointing at a visible heading, or an `aria-label`.
+ * Without either, screen readers announce the `scroll-fade.label` text ("Keritav sisu" in Estonian,
+ * or the text for the locale set with `createTedi` or `TediLabelProvider`), which only says that the
+ * area scrolls.
  * `class` and `style` stay on the outer element, so layout classes like `flex-grow-1` size the
  * whole component.
  *
