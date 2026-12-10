@@ -1,3 +1,10 @@
+# [1.1.0-rc.4](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.3...vue-1.1.0-rc.4) (2026-12-10)
+
+
+### Features
+
+* **scroll-fade:** add default accessible name from scroll-fade.label [#141](https://github.com/TEDI-Design-System/vue/issues/141) ([#142](https://github.com/TEDI-Design-System/vue/issues/142)) ([a193a56](https://github.com/TEDI-Design-System/vue/commit/a193a56f65b2a2d79932718a16cdb51ad6db092e))
+
 # [1.1.0-rc.3](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.2...vue-1.1.0-rc.3) (2026-12-07)
 
 
