@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs, useTemplateRef } from 'vue';
 
+import { useTediLabels } from '../../../../tedi/providers/label-provider';
 import { useScrollFade } from './useScrollFade';
 
 import './scroll-fade.scss';
@@ -44,14 +45,19 @@ defineSlots<{
 }>();
 
 const attrs = useAttrs();
+const { t } = useTediLabels();
 
 // class and style size the root, the box in the consumer's layout. Everything else (aria-label, id,
 // data-*, listeners) goes to the scroller, the element that takes focus. Destructuring reads class
 // and style through the attrs proxy every time, so the computed also updates when attributes are
 // added after mount.
+// A focusable group without a name is announced only as "group", so the scroller falls back to
+// scroll-fade.label, as angular does. The default aria-label is also set when the consumer passes
+// aria-labelledby: that one takes precedence, and browsers use aria-label when its id matches no element.
 const scrollerAttrs = computed(() => {
-  const { class: _class, style: _style, ...rest } = attrs;
-  return rest;
+  const { class: _class, style: _style, 'aria-label': ariaLabel, ...rest } = attrs;
+  const label = typeof ariaLabel === 'string' && ariaLabel ? ariaLabel : t('scroll-fade.label');
+  return { ...rest, 'aria-label': label };
 });
 
 const scroller = useTemplateRef<HTMLDivElement>('scroller');

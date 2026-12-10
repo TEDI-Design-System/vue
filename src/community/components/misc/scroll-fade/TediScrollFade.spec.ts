@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSSRApp, h, nextTick, ref, type Ref } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
+import { createTedi } from '../../../../tedi/providers/create-tedi';
 import TediScrollFade from './TediScrollFade.vue';
 
 // jsdom does no layout: every element reports 0 for its scroll sizes, so the tests set them.
@@ -258,6 +259,62 @@ describe('TediScrollFade', () => {
     expect(scroller(wrapper).classes()).not.toContain('flex-grow-1');
   });
 
+  describe('default name', () => {
+    it.each([
+      ['no aria-label', {}],
+      ['an empty aria-label', { 'aria-label': '' }],
+    ])('names the scroll area with the scroll-fade.label text when given %s', (_, attrs) => {
+      const wrapper = mountWithText({ attrs });
+
+      expect(scroller(wrapper).element).toHaveAccessibleName('Keritav sisu');
+    });
+
+    it('uses the app locale set with createTedi', () => {
+      const wrapper = mountWithText({ global: { plugins: [createTedi({ locale: 'en', persist: false })] } });
+
+      expect(scroller(wrapper).element).toHaveAccessibleName('Scrollable content');
+    });
+
+    it('follows a locale change', async () => {
+      const tedi = createTedi({ persist: false });
+      const wrapper = mountWithText({ global: { plugins: [tedi] } });
+
+      tedi.setLocale('ru');
+      await nextTick();
+
+      expect(scroller(wrapper).element).toHaveAccessibleName('Прокручиваемая область');
+    });
+
+    it('uses the app text when createTedi overrides scroll-fade.label', () => {
+      const tedi = createTedi({ persist: false, labels: { 'scroll-fade.label': 'Kasutustingimused' } });
+      const wrapper = mountWithText({ global: { plugins: [tedi] } });
+
+      expect(scroller(wrapper).element).toHaveAccessibleName('Kasutustingimused');
+    });
+
+    it('lets aria-labelledby name the scroll area, with the default kept as a fallback', () => {
+      const wrapper = mount(
+        () =>
+          h('div', [
+            h('h2', { id: 'terms-heading' }, 'Terms of use'),
+            h(TediScrollFade, { 'aria-labelledby': 'terms-heading' }, () => 'Lorem ipsum'),
+          ]),
+        { attachTo: document.body },
+      );
+
+      expect(scroller(wrapper).element).toHaveAccessibleName('Terms of use');
+      expect(scroller(wrapper).attributes('aria-label')).toBe('Keritav sisu');
+      wrapper.unmount();
+    });
+
+    it('falls back to the default when aria-labelledby matches no element', () => {
+      const wrapper = mountWithText({ attrs: { 'aria-labelledby': 'missing-heading' }, attachTo: document.body });
+
+      expect(scroller(wrapper).element).toHaveAccessibleName('Keritav sisu');
+      wrapper.unmount();
+    });
+  });
+
   it('keeps its focusability and role when the consumer passes their own', () => {
     const wrapper = mountWithText({ attrs: { tabindex: '-1', role: 'region' } });
 
@@ -288,5 +345,14 @@ describe('TediScrollFade', () => {
     expect(html).toContain('role="group"');
     expect(html).toContain('aria-label="Terms of use"');
     expect(html).toContain('Lorem ipsum');
+  });
+
+  it('renders the default name in the app locale on the server', async () => {
+    const app = createSSRApp({ render: () => h(TediScrollFade, null, () => 'Lorem ipsum') });
+    app.use(createTedi({ locale: 'en', persist: false }));
+
+    const html = await renderToString(app);
+
+    expect(html).toContain('aria-label="Scrollable content"');
   });
 });
