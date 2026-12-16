@@ -1,0 +1,83 @@
+@use '@tedi-design-system/core/mixins';
+
+.tedi-closing-button {
+  @include mixins.button-reset;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--button-radius-default);
+
+  transition: 150ms ease;
+  transition-property: background-color, border-color, color;
+
+  &--default {
+    width: var(--button-sm-icon-size);
+    height: var(--button-sm-icon-size);
+  }
+
+  &--small {
+    width: var(--button-xs-icon-size);
+    height: var(--button-xs-icon-size);
+  }
+
+  &--color-primary {
+    color: var(--button-close-text-default);
+    background-color: var(--button-close-background-default);
+
+    &:hover {
+      color: var(--button-close-text-hover);
+      background-color: var(--button-close-background-hover);
+    }
+
+    &:active {
+      color: var(--button-close-text-active);
+      background-color: var(--button-close-background-active);
+    }
+
+    &:focus-visible {
+      color: var(--button-close-text-focus);
+      outline: 2px solid var(--button-main-primary-border-focus);
+    }
+  }
+
+  &--color-brand {
+    color: var(--button-main-neutral-text-default);
+    background-color: var(--button-main-neutral-icon-only-background-default);
+
+    &:hover {
+      color: var(--button-main-neutral-text-hover);
+      background-color: var(--button-main-neutral-icon-only-background-hover);
+    }
+
+    &:active {
+      color: var(--button-main-neutral-text-active);
+      background-color: var(--button-main-neutral-icon-only-background-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--button-main-primary-border-focus);
+    }
+  }
+
+  &--color-white {
+    color: var(--button-main-neutral-inverted-text-default);
+    background-color: var(--button-main-neutral-inverted-icon-only-background-default);
+
+    &:hover {
+      color: var(--button-main-neutral-inverted-text-hover);
+      background-color: var(--button-main-neutral-inverted-icon-only-background-hover);
+    }
+
+    &:active {
+      color: var(--button-main-neutral-inverted-text-active);
+      background-color: var(--button-main-neutral-inverted-icon-only-background-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--button-main-neutral-inverted-text-focus);
+    }
+  }
+}

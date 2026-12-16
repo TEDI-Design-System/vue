@@ -43,7 +43,7 @@ const defineLabels = <TMap extends Record<string, TediLabelEntry<TediLabelValue>
 export const tediLabelsMap = defineLabels({
   close: {
     description: 'Used for closing',
-    components: [],
+    components: ['ClosingButton'],
     et: 'Sulge',
     en: 'Close',
     ru: 'Закрыть',
