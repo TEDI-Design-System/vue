@@ -1,3 +1,10 @@
+# [1.1.0-rc.5](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.4...vue-1.1.0-rc.5) (2026-12-16)
+
+
+### Features
+
+* **closing-button:** add community ClosingButton component [#143](https://github.com/TEDI-Design-System/vue/issues/143) ([#144](https://github.com/TEDI-Design-System/vue/issues/144)) ([0ea0f84](https://github.com/TEDI-Design-System/vue/commit/0ea0f84bcef62834d15734bdd3471d30c722b842))
+
 # [1.1.0-rc.4](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.3...vue-1.1.0-rc.4) (2026-12-10)
 
 
