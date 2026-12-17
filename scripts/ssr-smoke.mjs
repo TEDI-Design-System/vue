@@ -37,10 +37,10 @@ let serverLog = '';
 server.stdout.on('data', (chunk) => (serverLog += chunk));
 server.stderr.on('data', (chunk) => (serverLog += chunk));
 
-const fetchPage = async () => {
+const fetchPage = async (headers = {}) => {
   for (let attempt = 0; attempt < 50; attempt++) {
     try {
-      return await fetch(`http://127.0.0.1:${port}/`);
+      return await fetch(`http://127.0.0.1:${port}/`, { headers });
     } catch {
       await new Promise((r) => setTimeout(r, 200));
     }
@@ -65,6 +65,42 @@ try {
   };
   for (const [name, pattern] of Object.entries(expectations)) {
     if (!pattern.test(html)) failures.push(`missing: ${name}`);
+  }
+
+  // The server does not know the viewport: no breakpoint, values resolve to xs.
+  if (!/data-ssr-smoke="breakpoint">none small</.test(html)) {
+    failures.push('missing: breakpoint undefined and xs value on the server');
+  }
+
+  // createTedi is installed per request from the tedi-lang and tedi-theme cookies
+  // (tests/nuxt-ssr/app/plugins/tedi.ts); app.vue renders the theme class on <html> with useHead.
+  const htmlClass = (page) => page.match(/<html[^>]*\sclass="([^"]*)"/)?.[1] ?? '';
+  if (!/<span lang="et" data-ssr-smoke="label">Sulge<\/span>/.test(html)) {
+    failures.push('missing: Estonian label without the tedi-lang cookie');
+  }
+  if (htmlClass(html) !== 'tedi-theme--default') {
+    failures.push(
+      `expected <html class="tedi-theme--default"> without the tedi-theme cookie, got "${htmlClass(html)}"`,
+    );
+  }
+  const english = await (await fetchPage({ cookie: 'tedi-lang=en; tedi-theme=dark' })).text();
+  if (!/<span lang="en" data-ssr-smoke="label">Close<\/span>/.test(english)) {
+    failures.push('missing: English label with tedi-lang=en');
+  }
+  if (htmlClass(english) !== 'tedi-theme--dark') {
+    failures.push(`expected <html class="tedi-theme--dark"> with tedi-theme=dark, got "${htmlClass(english)}"`);
+  }
+  const unsupported = await (await fetchPage({ cookie: 'tedi-lang=fi' })).text();
+  if (!/<span lang="et" data-ssr-smoke="label">Sulge<\/span>/.test(unsupported)) {
+    failures.push('missing: Estonian fallback with tedi-lang=fi');
+  }
+  // A request after the English, dark one must not inherit its state (no module-level state).
+  const again = await (await fetchPage()).text();
+  if (!/data-ssr-smoke="label">Sulge</.test(again)) {
+    failures.push('locale leaked between requests');
+  }
+  if (htmlClass(again) !== 'tedi-theme--default') {
+    failures.push('theme leaked between requests');
   }
   if (/(window|document) is not defined/.test(serverLog)) {
     failures.push('server log shows window/document access during SSR');
