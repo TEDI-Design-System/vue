@@ -1,3 +1,25 @@
+# [1.1.0](https://github.com/TEDI-Design-System/vue/compare/vue-1.0.0...vue-1.1.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **config:** validate saved tedi-lang and fix get started link [#117](https://github.com/TEDI-Design-System/vue/issues/117) ([01ee719](https://github.com/TEDI-Design-System/vue/commit/01ee71977e766f96bc8300c3645f1ed513c47365))
+* **labels:** ignore inherited keys in label overrides [#116](https://github.com/TEDI-Design-System/vue/issues/116) ([fa70ebf](https://github.com/TEDI-Design-System/vue/commit/fa70ebf3ffefd65278a86c16514ab7d481fef4e6))
+* **theme:** fall back to default for invalid theme names [#118](https://github.com/TEDI-Design-System/vue/issues/118) ([273d972](https://github.com/TEDI-Design-System/vue/commit/273d972a8f1b2926dce19045ee7299acdb9a8bd1))
+
+
+### Features
+
+* **breakpoints:** add useTediBreakpoint composable [#119](https://github.com/TEDI-Design-System/vue/issues/119) ([#130](https://github.com/TEDI-Design-System/vue/issues/130)) ([c1561ee](https://github.com/TEDI-Design-System/vue/commit/c1561ee89a16e2624f421a035e461065c6051e34))
+* **closing-button:** add community ClosingButton component [#143](https://github.com/TEDI-Design-System/vue/issues/143) ([#144](https://github.com/TEDI-Design-System/vue/issues/144)) ([0ea0f84](https://github.com/TEDI-Design-System/vue/commit/0ea0f84bcef62834d15734bdd3471d30c722b842))
+* **config:** add createTedi plugin for app-level settings [#117](https://github.com/TEDI-Design-System/vue/issues/117) ([a4be6c8](https://github.com/TEDI-Design-System/vue/commit/a4be6c8dd41d9b979590e8d1943f1bd94c282127))
+* **labels:** add label and locale mechanism for component texts [#116](https://github.com/TEDI-Design-System/vue/issues/116) ([800a3a2](https://github.com/TEDI-Design-System/vue/commit/800a3a2a21b4a390d8e4c0e307c1376045f85813))
+* **labels:** add label and locale mechanism for component texts [#116](https://github.com/TEDI-Design-System/vue/issues/116) ([#124](https://github.com/TEDI-Design-System/vue/issues/124)) ([b018fb7](https://github.com/TEDI-Design-System/vue/commit/b018fb77a935350fdcc01f0b5ac03be462dbd9ca))
+* **scroll-fade:** Add Community ScrollFade Component [#114](https://github.com/TEDI-Design-System/vue/issues/114) ([#115](https://github.com/TEDI-Design-System/vue/issues/115)) ([1cf10f4](https://github.com/TEDI-Design-System/vue/commit/1cf10f485f4b30b20f3d1bebd2febd2b71215bb7))
+* **scroll-fade:** add default accessible name from scroll-fade.label [#141](https://github.com/TEDI-Design-System/vue/issues/141) ([#142](https://github.com/TEDI-Design-System/vue/issues/142)) ([a193a56](https://github.com/TEDI-Design-System/vue/commit/a193a56f65b2a2d79932718a16cdb51ad6db092e))
+* **theme:** add theme switching with useTediTheme [#118](https://github.com/TEDI-Design-System/vue/issues/118) ([f51ee1d](https://github.com/TEDI-Design-System/vue/commit/f51ee1de685e5047abf71d0b7389dc92edf91eaf))
+* **theme:** add theme switching with useTediTheme [#118](https://github.com/TEDI-Design-System/vue/issues/118) ([#127](https://github.com/TEDI-Design-System/vue/issues/127)) ([c122905](https://github.com/TEDI-Design-System/vue/commit/c122905c96c7be6383a3af1a1283fd55dc27a7b3))
+
 # [1.1.0-rc.5](https://github.com/TEDI-Design-System/vue/compare/vue-1.1.0-rc.4...vue-1.1.0-rc.5) (2026-12-16)
 
 
