@@ -1,3 +1,5 @@
+@use '@tedi-design-system/core/mixins';
+
 $tedi-scroll-fade-sizes: (0, 10, 20);
 
 .tedi-scroll-fade {
@@ -11,6 +13,13 @@ $tedi-scroll-fade-sizes: (0, 10, 20);
   flex-direction: column;
 
   max-height: inherit;
+
+  // The scroller takes keyboard focus, but its own outline is never visible: this element's overflow and the
+  // scroller's mask each clip it. The ring is drawn here instead: overflow doesn't clip an element's own
+  // outline, and this element has no mask.
+  &:has(> .tedi-scroll-fade__inner:focus-visible) {
+    @include mixins.focus-element;
+  }
 
   &__inner {
     overflow: auto;
