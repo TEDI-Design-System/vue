@@ -44,8 +44,10 @@ export const useScrollFade = (
     if (!element) return;
 
     const { scrollTop, scrollHeight, clientHeight } = element;
+    // One-sided on purpose: Safari moves scrollTop past the edges during an overscroll, and on scaled
+    // displays rounding can put it more than 1px past the computed maximum. Both still count as the edge.
     const atTop = scrollTop <= EDGE_TOLERANCE;
-    const atBottom = Math.abs(scrollHeight - scrollTop - clientHeight) <= EDGE_TOLERANCE;
+    const atBottom = scrollHeight - scrollTop - clientHeight <= EDGE_TOLERANCE;
 
     canScrollUp.value = !atTop;
     canScrollDown.value = !atBottom;
