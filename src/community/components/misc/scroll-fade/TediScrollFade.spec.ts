@@ -13,6 +13,9 @@ const OVERFLOWING = { scrollHeight: 300, clientHeight: 100 };
 const AT_TOP = { ...OVERFLOWING, scrollTop: 0 };
 const IN_MIDDLE = { ...OVERFLOWING, scrollTop: 100 };
 const AT_BOTTOM = { ...OVERFLOWING, scrollTop: 200 };
+// Safari reports positions past the edges during an overscroll, until the content has bounced back.
+const PAST_TOP = { ...OVERFLOWING, scrollTop: -3 };
+const PAST_BOTTOM = { ...OVERFLOWING, scrollTop: 203 };
 const FITS = { scrollTop: 0, scrollHeight: 100, clientHeight: 100 };
 
 const scroller = (wrapper: VueWrapper) => wrapper.find('.tedi-scroll-fade__inner');
@@ -71,6 +74,8 @@ describe('TediScrollFade', () => {
     ['at the top', AT_TOP, ['tedi-scroll-fade--bottom-20']],
     ['in the middle', IN_MIDDLE, ['tedi-scroll-fade--top-20', 'tedi-scroll-fade--bottom-20']],
     ['at the bottom', AT_BOTTOM, ['tedi-scroll-fade--top-20']],
+    ['past the top', PAST_TOP, ['tedi-scroll-fade--bottom-20']],
+    ['past the bottom', PAST_BOTTOM, ['tedi-scroll-fade--top-20']],
     ['with content that fits', FITS, []],
   ])('fades the edges with hidden content when scrolled %s', async (_, position, fades) => {
     const wrapper = mountWithText();
@@ -151,6 +156,20 @@ describe('TediScrollFade', () => {
       await scrollTo(wrapper, AT_TOP);
       await scrollTo(wrapper, AT_TOP);
       expect(wrapper.emitted('scrollToTop')).toHaveLength(2);
+      expect(wrapper.emitted('scrollToBottom')).toHaveLength(1);
+    });
+
+    it('does not emit again when the content bounces back from an overscroll', async () => {
+      Object.assign(metrics, AT_TOP);
+      const wrapper = mountWithText();
+
+      await scrollTo(wrapper, PAST_TOP);
+      await scrollTo(wrapper, AT_TOP);
+      expect(wrapper.emitted('scrollToTop')).toHaveLength(1);
+
+      await scrollTo(wrapper, AT_BOTTOM);
+      await scrollTo(wrapper, PAST_BOTTOM);
+      await scrollTo(wrapper, AT_BOTTOM);
       expect(wrapper.emitted('scrollToBottom')).toHaveLength(1);
     });
   });
