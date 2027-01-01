@@ -74,7 +74,7 @@
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
-    "chromatic": "^18.14.5",
+    "chromatic": "^19.0.3",
     "concurrently": "^10.0.7",
     "eslint": "^10.15.0",
     "eslint-plugin-vue": "^10.12.1",
